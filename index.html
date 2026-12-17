@@ -112,7 +112,7 @@ svg .tp{fill:#9fc4b8;font:500 12.5px Inter,sans-serif}
     </div>
     <div class="figs">
       <div><b>~1 minute</b><span>for a lender's peer-benchmark analysis that took 2–3 business days</span></div>
-      <div><b>6 → 33 of 64</b><span>agent answers passing after the eval harness</span></div>
+      <div><b>111 test cases</b><span>in the eval harness that gates agent releases</span></div>
       <div><b>207 metrics</b><span>in a governed semantic layer across 6 domains</span></div>
       <div><b>138M members</b><span>on IHG's guest data platform I owned</span></div>
     </div>
@@ -137,9 +137,9 @@ svg .tp{fill:#9fc4b8;font:500 12.5px Inter,sans-serif}
       <article class="case">
         <div class="co">Automated agent evaluation</div>
         <h3>Evals that showed the fix belonged in the agent, not the data</h3>
-        <p>I designed and built, with coding agents, an evaluation harness for 2 production agents: ~60 benchmark questions (111 test cases), held-out questions, and code checks and pass/fail rules set with a domain expert and the agent developers.</p>
-        <div class="bars" id="evalbars"></div>
-        <p>The first run traced 50 of 58 failures to queries not scoped to the agent's product, and confirmed the metrics were correct. The re-run showed 0 wrong-product queries. I presented the framework and results to my VP and SVP as the basis for iterating the agents.</p>
+        <p>I designed and built, with coding agents, an evaluation harness for 2 production agents: ~60 benchmark questions (111 test cases), held-out questions, and code checks and pass/fail rules set with a domain expert and the agent developers. It's now our release gate.</p>
+        <div class="big"><div><b>111</b><span>test cases</span></div><div><b>2</b><span>production agents</span></div><div><b>0</b><span>wrong-product queries after the fix</span></div></div>
+        <p>The first run traced most failures to one cause, queries not scoped to the agent's product, and confirmed the underlying metrics were correct, so the fix went to the agent rather than the data. The re-run showed zero wrong-product queries. I presented the framework and results to my VP and SVP, and it became the basis for how we iterate the agents.</p>
       </article>
 
       <article class="case">
@@ -277,11 +277,6 @@ const bars = (id, rows) => {
   document.getElementById(id).innerHTML = rows.map(r =>
     `<div class="bar ${r.bad ? "bad" : ""}"><span>${r.l}</span><i><s style="width:${(r.v / r.max * 100).toFixed(1)}%"></s></i><em>${r.t}</em></div>`).join("");
 };
-bars("evalbars", [
-  {l:"Before harness", v:6, max:64, t:"6 / 64", bad:true},
-  {l:"After harness", v:33, max:64, t:"33 / 64"},
-  {l:"Failures traced to unscoped queries", v:50, max:58, t:"50 / 58", bad:true}
-]);
 bars("ihgbars", [
   {l:"Before", v:30, max:70, t:"30"},
   {l:"After", v:70, max:70, t:"70"}
