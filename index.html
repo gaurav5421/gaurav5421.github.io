@@ -112,8 +112,8 @@ svg .tp{fill:#9fc4b8;font:500 12.5px Inter,sans-serif}
     </div>
     <div class="figs">
       <div><b>~1 minute</b><span>for a lender's peer-benchmark analysis that took 2–3 business days</span></div>
-      <div><b>111 test cases</b><span>in the eval harness that gates agent releases</span></div>
-      <div><b>207 metrics</b><span>in a governed semantic layer across 6 domains</span></div>
+      <div><b>90+ questions</b><span>in the eval harness I built for 4 production agents</span></div>
+      <div><b>330 metrics</b><span>in a governed semantic layer across 8 domains</span></div>
       <div><b>138M members</b><span>on IHG's guest data platform I owned</span></div>
     </div>
   </div>
@@ -122,37 +122,37 @@ svg .tp{fill:#9fc4b8;font:500 12.5px Inter,sans-serif}
 <section class="band" id="now">
   <div class="wrap">
     <div class="kicker">Now · Equifax · since Jan 2026</div>
-    <h2>AI agents that lenders trust with their own data</h2>
-    <p>I start close to the customer. As the AI product lead on pre-sales and prospect demo calls, I learn what lenders are really trying to solve, which isn't always what they ask for first. Then I shape the solution and partner with engineering to ship it. I lead a cross-functional team of 4 that builds, deploys and evaluates the Ignite AI Advisor agents for external lenders: five are live in production, including Auto Originations, Personal Loan Originations and Fraud Insights.</p>
-    <p>In financial services, adoption only sticks if customers can trust every answer. So I put our evaluation harness and release gates in place, and I own the governed semantic layer and data-isolation guardrails underneath, so answers stay accurate, consistent and defensible.</p>
+    <h2>AI agents lenders can trust with their own data</h2>
+    <p>I start close to the customer. As the AI product lead on pre-sales and prospect demo calls, I learn what lenders are really trying to solve, which isn't always what they ask for first. Then I shape the solution and partner with engineering to ship it. I lead a cross-functional team of 4 that builds, deploys and evaluates the Ignite AI Advisor agents for external lenders. Five are live in production: Auto Originations, Personal Loan Originations, Fraud Insights, Score Validation and Peer Comparison Analyst.</p>
+    <p>In financial services, adoption only sticks if customers can trust every answer. So I own the evaluation harness that tests the agents, along with the governed semantic layer and data-isolation guardrails underneath, so we can show which answers are right and fix the ones that aren't.</p>
 
     <div class="cases" id="work">
       <article class="case">
         <div class="co">Conversational AI agents for lenders</div>
         <h3>A white-glove analysis became an on-demand answer</h3>
-        <p>Peer-benchmark analysis that sales consultants delivered by hand in 2–3 business days now comes on demand, in about a minute per question.</p>
-        <div class="big"><div><b>5</b><span>agents live in production</span></div><div><b>~1 min</b><span>per question, down from 2–3 days</span></div></div>
+        <p>Peer-benchmark analysis that sales consultants delivered as a white-glove service, in 2–3 business days, now comes on demand in about a minute per question.</p>
+        <div class="big"><div><b>5</b><span>agents live in production</span></div><div><b>~1 min</b><span>per question, on demand</span></div></div>
       </article>
 
       <article class="case">
         <div class="co">Automated agent evaluation</div>
         <h3>Evals that showed the fix belonged in the agent, not the data</h3>
-        <p>I designed and built, with coding agents, an evaluation harness for 2 production agents: ~60 benchmark questions (111 test cases), held-out questions, and code checks and pass/fail rules set with a domain expert and the agent developers. It's now our release gate.</p>
-        <div class="big"><div><b>111</b><span>test cases</span></div><div><b>2</b><span>production agents</span></div><div><b>0</b><span>wrong-product queries after the fix</span></div></div>
-        <p>The first run traced most failures to one cause, queries not scoped to the agent's product, and confirmed the underlying metrics were correct, so the fix went to the agent rather than the data. The re-run showed zero wrong-product queries. I presented the framework and results to my VP and SVP, and it became the basis for how we iterate the agents.</p>
+        <p>Building on a domain expert's manual testing, I designed and built, with coding agents, an automated evaluation harness for 4 production agents. It has over 90 benchmark questions, a held-out set the agent builders never see, and code checks and pass/fail rules set with the domain expert and the agent developers.</p>
+        <div class="big"><div><b>90+</b><span>benchmark questions</span></div><div><b>0</b><span>wrong-product queries after the fix</span></div></div>
+        <p>The first run found a problem hidden in the queries, not the answers: most failures came from queries not scoped to the agent's product. It also confirmed the underlying metrics were correct, so the fix went to the agent rather than the data. After the fix, wrong-product queries dropped to zero. I presented the framework to my VP and SVP, and the SVP asked to reuse slides from it in leadership meetings. Next: making it the release gate for every agent change.</p>
       </article>
 
       <article class="case">
         <div class="co">Semantic layer for AI</div>
         <h3>One governed vocabulary for agents and analysts</h3>
-        <p>I defined and govern a shared Looker (LookML) semantic layer used by Pre-sales, Data &amp; Analytics and Data Engineering. It joins structured tradeline data with unstructured lender insight text, and its governed field definitions steer agents to the right domain. I also built the fraud metrics behind the Fraud Insights agent.</p>
-        <div class="big"><div><b>207</b><span>credit metrics</span></div><div><b>6</b><span>data domains</span></div><div><b>89%</b><span>of fields documented</span></div><div><b>339</b><span>glossary terms</span></div></div>
+        <p>I defined and govern a shared Looker (LookML) semantic layer used by Pre-sales, Data &amp; Analytics and Data Engineering. It joins structured tradeline data with unstructured lender insight text, and its governed field definitions steer agents to the right domain. I also built the fraud metrics behind the Fraud Insights agent and set how it defines a bad loan.</p>
+        <div class="big"><div><b>330</b><span>credit metrics</span></div><div><b>8</b><span>data domains</span></div><div><b>92%</b><span>of fields documented</span></div><div><b>583</b><span>business glossary terms</span></div></div>
       </article>
 
       <article class="case">
         <div class="co">Lender data isolation</div>
         <h3>Each lender sees only its own data and anonymous peers</h3>
-        <p>Verified by checks across lenders and data domains. I defined the release rule for questions that name another lender: no number, no name confirmation or description, and no other account ID in the query, checked by code.</p>
+        <p>My automated audit checks every developer change for this. It caught a peer comparison explore that was missing its row-level security filter, and that gap was fixed. Identity checks on 2 lenders across 3 data domains showed no other lender's name. I set the rule the evaluation applies when a question names another lender: no number, no name confirmation or description, and no other lender's ID in the query.</p>
       </article>
     </div>
   </div>
@@ -283,7 +283,7 @@ bars("ihgbars", [
 ]);
 
 const path = [
-  ["2026 – now", "Equifax", "Senior Product Manager, AI Data Platforms & Semantic Layers", "Conversational AI agents for lenders, their evaluation framework, a 207-metric semantic layer and lender data isolation."],
+  ["2026 – now", "Equifax", "Senior Product Manager, AI Data Platforms & Semantic Layers", "Conversational AI agents for lenders, their evaluation framework, a 330-metric semantic layer and lender data isolation."],
   ["2023 – 2026", "IHG Hotels & Resorts", "Data Product Manager", "Guest data platform for 138M loyalty members across 19 brands; lifecycle campaigns scaled from 30 to 70 touchpoints."],
   ["2022", "Cardlytics", "Lead Product Analyst", "Funnel analysis across multi-bank reward networks lifted cardholder activation from 5% to 8%."],
   ["2021 – 2022", "Variant", "Senior Product Data Analyst", "Real-time KPI telemetry on route-planning accuracy and solver latency across 100+ daily fleet runs."],
