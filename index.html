@@ -245,7 +245,7 @@ function draw() {
     stops.forEach((s, i) => {
       const y = top + i * gap;
       map.append(el("circle", {cx:x, cy:y, r:s.now ? 11 : 8, class:s.now ? "now" : "st"}));
-      map.append(el("text", {x:x + 24, y:y - 2, class:"t1"}, s.co + (s.now ? "  · you are here" : "")));
+      map.append(el("text", {x:x + 24, y:y - 2, class:"t1"}, s.co + (s.now ? "  · Now" : "")));
       map.append(el("text", {x:x + 24, y:y + 16, class:"t2"}, `${s.ro} · ${s.yr}`));
     });
     map.append(el("text", {x:x + 24, y:last + 50, class:"tp"}, "Next: AI product leadership"));
@@ -268,7 +268,7 @@ function draw() {
     const ty = up ? y - 58 : y + 50;
     map.append(el("text", {x:tx, y:ty, "text-anchor":anchor, class:"t1"}, s.co));
     map.append(el("text", {x:tx, y:ty + 17, "text-anchor":anchor, class:"t2"}, s.yr));
-    if (s.now) map.append(el("text", {x:tx, y:ty - 20, "text-anchor":anchor, class:"tn"}, "You are here"));
+    if (s.now) map.append(el("text", {x:tx, y:ty - 20, "text-anchor":anchor, class:"tn"}, "Now"));
   });
 }
 const ro = new ResizeObserver(draw); ro.observe(map);
